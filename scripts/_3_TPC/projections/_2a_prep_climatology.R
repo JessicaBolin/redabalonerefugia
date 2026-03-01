@@ -17,15 +17,12 @@ library(tidyverse)
 
 Topt_sites_prep <- function(model) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   # Reads in temperature for each cell for each day in the climatology period
   emplist <- list()
-  for (i in 1990:2010) {
-    emplist[[i-1989]] <- readRDS(paste0(
-      "out/def3/_0_calc_stress/time_series_extract/temp_", i, "_zoom.RDS"))
-  }
-  for (i in 2011:2019) {
+
+  for (i in 1990:2019) {
     emplist[[i-1989]] <- readRDS(paste0(
       "out/def3/_0_calc_stress/time_series_extract/temp_", i, "_", 
       model2, ".RDS"))

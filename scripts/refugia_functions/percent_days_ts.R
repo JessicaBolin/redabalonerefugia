@@ -51,10 +51,6 @@ percentdays_ts <- function(area, yr_range = c(1990:2100), def) {
     tt_ipsl <- crop(rr_ipsl, ext(-120.5, -120, 34.35, 34.53))  
     tt_had <- crop(rr_had, ext(-120.5, -120, 34.35, 34.53)) } 
   
-  if (area == "san_diego") { 
-    tt_gfdl <- crop(rr_gfdl, ext(-117.45, -117.1, 32.63, 32.9))  
-    tt_ipsl <- crop(rr_ipsl, ext(-117.45, -117.1, 32.63, 32.9))  
-    tt_had <- crop(rr_had, ext(-117.45, -117.1, 32.63, 32.9)) } 
   
   emplist <- list()
   
@@ -88,7 +84,7 @@ percentdays_ts <- function(area, yr_range = c(1990:2100), def) {
   all1 <- do.call("rbind", emplist)
 
   g1 <- ggplot(data = all1, aes(x = year)) +
-    annotate("rect", xmin = 1990, xmax = 2010, ymin = -0, ymax = 100,
+    annotate("rect", xmin = 1990, xmax = 2019, ymin = -0, ymax = 100,
              fill = "grey", alpha = 0.6) +
     geom_line(data = all1 %>% filter(model == "gfdltv"), 
               aes(y = val, color = "gfdltv"), size = 0.4) +
@@ -118,7 +114,7 @@ percentdays_ts <- function(area, yr_range = c(1990:2100), def) {
     geom_hline(aes(yintercept = 50), lty = "dashed") +
     geom_hline(aes(yintercept = 95), lty = "dashed")
   
- g1
+# g1
   # quartz(); g1
   ggsave(g1, 
          filename = paste0(refugia_out_wd, "/", def, "/_9_refugia_ts/",

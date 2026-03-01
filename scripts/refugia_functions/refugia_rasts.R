@@ -13,7 +13,7 @@ generate_refugia_rasters <- function(models = c("ens", "gfdltv", "hadtv", "ipslt
   
   refugia_rast <- function(model, persist_thresh) {
     
-    model2 <- ifelse(model == "^zoom", "zoom", model)
+    model2 <- model
     
     # Load raster data
     stress_df <- rast(paste0("out/", def, "/_2_percent_days_rasts/", 

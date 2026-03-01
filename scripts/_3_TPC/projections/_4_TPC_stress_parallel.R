@@ -8,7 +8,7 @@
 
 refugia_TPC_parallel <- function(model) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   # Load data
   Topt_sites <- readRDS(paste0(
@@ -72,8 +72,7 @@ refugia_TPC_parallel <- function(model) {
 tic();refugia_TPC_parallel("hadtv"); toc() #10 minutes
 refugia_TPC_parallel("gfdltv")
 refugia_TPC_parallel("ipsltv")
-refugia_TPC_parallel("ens")
-
+refugia_TPC_parallel("ens"); pushoverr::pushover("done")
 
 # Test --------------------------------------------------------------------
 

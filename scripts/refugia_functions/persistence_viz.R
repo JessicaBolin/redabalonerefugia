@@ -25,7 +25,7 @@ viz_persist <- function(thresh,
                         breaks = seq(0, 100, 20),
                         yr_range) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   listy <- list.files(paste0(refugia_out_wd, "/", def, "/_5_persistence_rasts/", model2),
                       full.names = T)
@@ -41,8 +41,7 @@ viz_persist <- function(thresh,
   if (area == "mendocino") { r <- r %>% crop(fb_ext) } 
   if (area == "channel_islands") { r <- r %>% crop(channel_islands) } 
   if (area == "gaviota") { r <- r %>% crop(ext(-120.5, -120, 34.35, 34.53)) } 
-  if (area == "san_diego") { r <- r %>% crop(ext(-117.45, -117.1, 32.63, 32.9) ) } 
-  
+
   year_rast <- r
   
   plot_title = paste0(def, " | Model: ", model2, " | ", 
@@ -104,7 +103,7 @@ viz_persist_state <- function(thresh,
                               breaks = seq(0, 100, 20),
                               yr_range) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   listy <- list.files(paste0(refugia_out_wd, "/", def, "/_5_persistence_rasts/", model2),
                       full.names = T)

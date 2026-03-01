@@ -25,7 +25,7 @@ persist <- function(model,
                     persist_thresh,
                     def) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   fileys <- list.files(paste0(refugia_out_wd, "/", def, "/_3_refugia_rasts/"), full.names = T)
   fileyss <- fileys[grep(model2, fileys)]

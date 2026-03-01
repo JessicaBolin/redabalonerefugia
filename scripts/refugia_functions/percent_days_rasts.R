@@ -5,14 +5,14 @@
 source("scripts/_helpers.R")
 rr <- emptyrast_100 
 
-  model = "ens"
-  yr = 2050
- def = "def3"
-# k = "ens"
+#   model = "ens"
+#   yr = 2050
+#  def = "def3"
+# # k = "ens"
 
 percentdays_rasts <- function(model, yr, def) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+ model2 <- model 
   
   filey <- list.files(paste0("out/", def, "/_1_percent_days"), full.names = T)
  # filey <- filey[grep("80AMI", filey)]

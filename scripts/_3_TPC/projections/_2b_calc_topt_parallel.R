@@ -19,11 +19,8 @@ library(parallel)
 
 Topt_sites_run_parallel <- function(model, runrange) {
   
-  if (model == "^zoom") {
-    model2 <- "zoom"
-  } else {
     model2 <- model
-  }
+  
   
   # Load temp data
   tempdata2 <- readRDS(paste0("out/def3/_0_calc_stress/climatology/climatologyprepdf_",

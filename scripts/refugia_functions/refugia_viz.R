@@ -28,7 +28,7 @@ viz_refugia <- function(thresh,
                         area,
                         def) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+ model2 <- model 
   
   listy <- list.files(paste0(refugia_out_wd, "/", def, "/_3_refugia_rasts/"),
                       full.names = T)
@@ -46,8 +46,7 @@ viz_refugia <- function(thresh,
   if (area == "mendocino") { r <- r %>% crop(fb_ext) } 
   if (area == "channel_islands") { r <- r %>% crop(channel_islands) } 
   if (area == "gaviota") { r <- r %>% crop(ext(-120.5, -120, 34.35, 34.53)) } 
-  if (area == "san_diego") { r <- r %>% crop(ext(-117.45, -117.1, 32.63, 32.9) ) } 
-  
+
   year_rast <- r
   
   # Define color palette

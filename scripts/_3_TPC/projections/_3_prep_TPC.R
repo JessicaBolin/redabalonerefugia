@@ -18,7 +18,7 @@ model = "hadtv"
 
 prep_TPC <- function(model) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+  model2 <- model 
   
   Topt_sites <- readRDS(paste0(
     "out/def3/_0_calc_stress/climatology/Topt_", model2, "_0-1571.RDS"))
@@ -99,10 +99,10 @@ prep_TPC <- function(model) {
 
 # Run function ------------------------------------------------------------
 
-#prep_TPC("gfdltv")
-#prep_TPC("hadtv")
-#prep_TPC("ipsltv")
-prep_TPC("ens") 
+prep_TPC("gfdltv")
+prep_TPC("hadtv")
+prep_TPC("ipsltv")
+tic(); prep_TPC("ens"); toc() #22 sec
 
 # Visualize ---------------------------------------------------------------
 

@@ -42,7 +42,7 @@ state_map <- function(yr, model, area, def, extents) {
   
   tmap::tmap_options(show.messages = FALSE)
   
-  model2 <- if (model == "^zoom") "zoom" else model
+  model2 <- model
   
   # Load shapefiles within each worker
   eez <- st_read("shapefiles/processed/westcoast_eez.shp", quiet = TRUE)
@@ -142,8 +142,7 @@ extents_list <- list(
   sonoma = as.vector(ext(so_ext)), 
   channel_islands = as.vector(ext(channel_islands)), 
   mendocino = as.vector(ext(fb_ext)),
-  gaviota = as.vector(ext(-120.5, -120, 34.35, 34.53)),
-  san_diego = as.vector(ext(-117.45, -117.1, 32.63, 32.9))
+  gaviota = as.vector(ext(-120.5, -120, 34.35, 34.53))
 )
 
 # Add defs to parameter grid

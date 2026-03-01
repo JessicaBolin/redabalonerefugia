@@ -16,7 +16,7 @@ library(tictoc)
 
 refugia_TPC <- function(model) {
   
-  if (model == "^zoom") { model2 <- "zoom" } else { model2 <- model }
+ model2 <- model 
   
   df <- readRDS(paste0(
     "out/def3/_0_calc_stress/refugia/stress_refugia_ts_", model2, ".RDS"))

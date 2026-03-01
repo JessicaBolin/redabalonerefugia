@@ -29,9 +29,7 @@ delta_viz <- function(thresh, area, model, def, suffix) {
   if (area == "mendocino") { r <- r %>% crop(fb_ext) } 
   if (area == "channel_islands") { r <- r %>% crop(channel_islands) } 
   if (area == "gaviota") { r <- r %>% crop(ext(-120.5, -120, 34.35, 34.53)) } 
-  if (area == "san_diego") { r <- r %>% crop(ext(-117.45, -117.1, 32.63, 32.9) ) } 
-  
-  
+
   cropped <- r 
   
   plot_title = paste0("Model: ", model, " | ", suffix, " | ", 

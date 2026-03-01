@@ -54,12 +54,7 @@ refugia_ts <- function(area, yr_range = c(1990:2100),
     tt_gfdl <- crop(rr_gfdl, ext(-120.5, -120, 34.35, 34.53))  
     tt_ipsl <- crop(rr_ipsl, ext(-120.5, -120, 34.35, 34.53))  
     tt_had <- crop(rr_had, ext(-120.5, -120, 34.35, 34.53)) } 
-  
-  if (area == "san_diego") { 
-    tt_gfdl <- crop(rr_gfdl, ext(-117.45, -117.1, 32.63, 32.9))  
-    tt_ipsl <- crop(rr_ipsl, ext(-117.45, -117.1, 32.63, 32.9))  
-    tt_had <- crop(rr_had, ext(-117.45, -117.1, 32.63, 32.9)) }
-  
+
   emplist <- list()
   
   for (i in 1:length(yr_range)) {
@@ -92,7 +87,7 @@ refugia_ts <- function(area, yr_range = c(1990:2100),
   all1 <- do.call("rbind", emplist)
   
   g1 <- ggplot(data = all1, aes(x = year)) +
-    annotate("rect", xmin = 1990, xmax = 2010, ymin = -0, ymax = 1,
+    annotate("rect", xmin = 1990, xmax = 2019, ymin = -0, ymax = 1,
              fill = "grey", alpha = 0.6) +
     geom_line(data = all1 %>% filter(model == "gfdltv"), 
               aes(y = val, color = "gfdltv"), size = 0.4) +
