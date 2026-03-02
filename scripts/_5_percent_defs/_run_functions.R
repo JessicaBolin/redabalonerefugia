@@ -55,7 +55,7 @@ gc()
 # Refugia viz -------------------------------------------------------------
 
 source("scripts/refugia_functions/refugia_viz.R")
-tic(); for (j in c("sonoma", "mendocino", "monterey", 
+tic(); for (j in c(#"sonoma", "mendocino", "monterey", 
                    "channel_islands", "gaviota")) { 
   for (k in c("ens")) { 
     for (l in c(50, 95)) {
