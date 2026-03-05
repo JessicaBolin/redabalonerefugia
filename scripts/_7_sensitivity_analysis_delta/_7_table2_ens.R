@@ -8,17 +8,10 @@ dothething_percdefs <- function(area) {
   df <- data.frame()
   emplist <- list()
   
-  farcons <- rast(paste0("out/_ens/_all_defs_mp/_3_delta_rasts/alldefs_", area, "_cons_far_20702099-19902009.nc"))
-  nearcons <- rast(paste0("out/_ens/_all_defs_mp/_3_delta_rasts/alldefs_", area, "_cons_near_20202049-19902009.nc"))
-  farlib <- rast(paste0("out/_ens/_all_defs_mp/_3_delta_rasts/alldefs_", area, "_lib_far_20702099-19902009.nc"))
-  nearlib <-  rast(paste0("out/_ens/_all_defs_mp/_3_delta_rasts/alldefs_", area, "_lib_near_20202049-19902009.nc"))
-  
-  # Crop to study area
-  if (area == "state") { 
-    farcons_cr <- crop(farcons, ext(-126, -116.5, 32.5, 42))  
-    nearcons_cr <- crop(nearcons, ext(-126, -116.5, 32.5, 42))  
-    farlib_cr <- crop(farlib, ext(-126, -116.5, 32.5, 42))  
-    nearlib_cr <- crop(nearlib, ext(-126, -116.5, 32.5, 42)) } 
+  farcons <- rast(paste0("out/_ens/_3_delta_rasts/alldefs_", area, "_cons_far_20702099-19902019.nc"))
+  nearcons <- rast(paste0("out/_ens/_3_delta_rasts/alldefs_", area, "_cons_near_20202049-19902019.nc"))
+  farlib <- rast(paste0("out/_ens/_3_delta_rasts/alldefs_", area, "_lib_far_20702099-19902019.nc"))
+  nearlib <-  rast(paste0("out/_ens/_3_delta_rasts/alldefs_", area, "_lib_near_20202049-19902019.nc"))
   
   if (area == "monterey") { 
     farcons_cr <- crop(farcons, ext(-122.1, -121.75, 36.23, 36.65))  
@@ -50,13 +43,7 @@ dothething_percdefs <- function(area) {
     farlib_cr <- crop(farlib, ext(-120.5, -120, 34.35, 34.53))  
     nearlib_cr <- crop(nearlib, ext(-120.5, -120, 34.35, 34.53)) } 
   
-  if (area == "san_diego") { 
-    farcons_cr <- crop(farcons, ext(-117.45, -117.1, 32.63, 32.9))  
-    nearcons_cr <- crop(nearcons, ext(-117.45, -117.1, 32.63, 32.9)) 
-    farlib_cr <- crop(farlib, ext(-117.45, -117.1, 32.63, 32.9))  
-    nearlib_cr <- crop(nearlib, ext(-117.45, -117.1, 32.63, 32.9)) } 
-  
-  
+
   # Calculate mean and sd of all grid cells in rasters
   farcons_cr_mean <- values(farcons_cr)[!is.nan(values(farcons_cr))] %>% mean
   farcons_cr_sd <- values(farcons_cr)[!is.nan(values(farcons_cr))] %>% sd
@@ -97,7 +84,7 @@ row.names(bigdf_percdef) <- NULL
 bigdf_percdef
 
 
-write.csv(bigdf_percdef, "out/sensitivity_analysis/delta_sensitivity_meansd_ensdefs.csv")
+write.csv(bigdf_percdef, "out/sensitivity_analysis/_2_deltachange/delta_sensitivity_meansd_ensdefs.csv")
 
-read.csv("out/sensitivity_analysis/delta_sensitivity_meansd_ensdefs.csv") 
+read.csv("out/sensitivity_analysis/_2_deltachange/delta_sensitivity_meansd_ensdefs.csv") 
 
