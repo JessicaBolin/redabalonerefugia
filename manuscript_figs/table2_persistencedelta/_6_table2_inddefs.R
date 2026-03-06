@@ -1,10 +1,10 @@
 #Table 2
+# Run sensitivity analysis folder before running this
 
 library(tidyverse)
-dat <- read.csv("out/sensitivity_analysis/delta_sensitivity_meansd_inddefs.csv") 
+dat <- read.csv("out/sensitivity_analysis/_2_deltachange/delta_sensitivity_meansd_inddefs.csv") 
 
 dat2 <- dat %>% filter(area != "state") %>% filter(area !="san_diego")
-
 dat3_mean <- dat2 %>% dplyr::select(-c(farcons_sd, nearcons_sd, farlib_sd, nearlib_sd, X))
 
 dat3_mean %>% filter(def == "def1")    
