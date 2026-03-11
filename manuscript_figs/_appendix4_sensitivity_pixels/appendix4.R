@@ -7,11 +7,12 @@
 # Ensembled (all defs)
 dat <- read.csv("out/sensitivity_analysis/_1_pixels/alldefs.csv")
 dat
+dat %>% filter(area == "monterey") 
 
 # Growth 
 dat2 <- read.csv("out/sensitivity_analysis/_1_pixels/optperf.csv")
-dat
+dat2 %>% filter(area == "sonoma") 
 
 # Thermal
 dat3 <- read.csv("out/sensitivity_analysis/_1_pixels/thermal.csv")
-dat3
+dat3 %>% filter(area == "monterey") 
