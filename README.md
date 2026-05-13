@@ -7,7 +7,6 @@ Collaborators:
 -   Mikaela Provost (UCD)
 -   Nerea Lezama Ochoa, Mer Pozo Buil, Barb Muhling, Jerome Fiechter (UCSC)
 -   Steven Bograd (NOAA)
--   Allison Dedrick (CDFW)
 -   Abby Mohan (OPC)
 
 Relevant links:
