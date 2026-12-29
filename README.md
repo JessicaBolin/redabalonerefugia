@@ -1,6 +1,6 @@
 # redabalonerefugia
 
-Code supporting Bolin et al. in prep. *Climate refugia projected to contract for red abalone (Haliotis rufescens) in California.*
+Code supporting Bolin et al. *Climate refugia projected to contract for red abalone (Haliotis rufescens) in California.* Conservation Science and Practice. In Press.
 
 Collaborators:
 
