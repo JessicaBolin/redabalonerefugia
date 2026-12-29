@@ -14,4 +14,6 @@ Relevant links:
 -   `{abalone}` R package: <https://jessicabolin.github.io/abalone/articles/abalone.html>
 -   RShiny companion app: <https://jessica-bolin.shinyapps.io/shiny_q4_v2/>
 
+------------------------------------------------------------------------
+
 ![](JBolin_poster_final.png)
